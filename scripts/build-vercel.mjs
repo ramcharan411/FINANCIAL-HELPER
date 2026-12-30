@@ -14,7 +14,7 @@ assert.match(index, /Finance Helper/);
 const cards = JSON.parse(await readFile(resolve(source, 'cards.json'), 'utf8'));
 assert.ok(Array.isArray(cards) && cards.length > 0, 'Credit-card catalogue is missing');
 assert.equal(new Set(cards.map(card => card.id)).size, cards.length, 'Duplicate card IDs');
-for (const path of ['app.js', 'style.css', 'manifest.webmanifest', 'assets/finance-helper-logo-64.png', 'assets/finance-helper-logo-192.png']) {
+for (const path of ['app.js', 'style.css', 'manifest.webmanifest', 'assets/finance-helper-chip-64.png', 'assets/finance-helper-chip-192.png']) {
   await access(resolve(source, path));
 }
 const manifest = JSON.parse(await readFile(resolve(source, 'manifest.webmanifest'), 'utf8'));
