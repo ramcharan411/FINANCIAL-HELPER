@@ -30,12 +30,24 @@ Open http://localhost:8000. This preview supports the card catalogue, eligibilit
 | `web/assets/` | Finance Helper logo assets |
 | `worker/index.js` | Server-side profile synchronization and optional public-finance AI research endpoint |
 | `drizzle/` | Database schema migrations |
+| `vercel.json`, `scripts/build-vercel.mjs` | Vercel-specific static deployment (produces `public/`) |
 | `scripts/build.mjs` | Deterministic Worker build (produces `dist/`) |
 | `tests/worker.mjs` | Tests using local SQLite for the Worker API and catalogue validation |
 | `.openai/hosting.json` | Hosting manifest template; replace the placeholder with your own Sites project ID |
 | `.env.example` | Optional environment variable names only, never actual secrets |
 
 ## Hosting
+
+### Vercel
+
+Import this repository into Vercel with the root directory set to the repository root (not `web` or `dist`). The included `vercel.json` configures Framework Preset **Other**, build command `npm run build:vercel`, and output directory `public`. Node.js 24.x is pinned. Keep these settings when deploying manually. The static build copies the complete browser application and catalogue, validates the output, and does not package the Cloudflare Worker or private account database.
+
+```bash
+npm run build:vercel
+python -m http.server 8000 --directory public
+```
+
+The Vercel deployment supports the animated site, card library, eligibility and rewards tools, planner and browser-local accounts. Cloud profile sync and live AI require a separately configured, authenticated backend; they are deliberately disabled in the Vercel static build. The ChatGPT Sites Worker build is unchanged.
 
 ### Static hosting (including GitHub Pages)
 
