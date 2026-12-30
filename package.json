@@ -1,0 +1,12 @@
+{
+  "name": "finance-helper",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node tests/worker.mjs",
+    "check": "node --check web/app.js && node --check worker/index.js"
+  }
+}

@@ -51,6 +51,8 @@ Cloud synchronization is opt-in. Users can retain browser-local profiles, load c
 
 ## Data and model limitations
 
+For the public repository export, source URL query strings were stripped to avoid publishing token-like or tracking parameters; a few links may therefore require navigation to the appropriate issuer product page. All catalogue records and card data are retained.
+
 The catalogue is a dated research snapshot, not a verified complete market census. Some records are historical or grouped, and unknown values must not be interpreted as zero. Only sufficiently structured data is used for numerical estimates; all issuer eligibility and reward terms should be rechecked. No bank approval is guaranteed. The planner shows educational scenarios, not forecasts or SEBI-registered financial advice. Market returns can be negative.
 
 The exported source intentionally excludes generated build output, live hosting identifiers, runtime secrets, and all user account data. The build regenerates the complete deployable artifact.
